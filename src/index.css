@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-otter-900: #171310;
+  --color-otter-800: #1f1a16;
+  --color-otter-700: #29231d;
+  --color-otter-600: #342d26;
+  --color-river-400: #7db8ac;
+  --color-river-300: #a1cec5;
+  --color-river-200: #c2e2dc;
+  --color-shell-400: #c4a474;
+  --color-shell-300: #d7bf9a;
+  --color-shell-200: #e8d8c0;
+  --color-kelp-400: #8ab493;
+  --color-kelp-300: #aaceb1;
+  --color-coral-400: #de8a7a;
+  --color-coral-300: #eaada2;
+  --color-sun-400: #cfa54a;
+  --color-sun-300: #dcbf74;
+  --color-cream: #f3ede4;
+  --color-cream-muted: #b5a696;
+  --color-cream-dim: #88786a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  background: #171310;
+  color: #f3ede4;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { width: 100%; max-width: 100%; min-height: 100vh; }
+
+/* ---- Two-tier card system ---- */
+
+/* Primary card — dominant, used for intervention/priority */
+.card-primary {
+  background: rgba(31, 26, 22, 0.7);
+  border: 1px solid rgba(196, 164, 116, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Panel card — secondary, used for all other sections */
+.card-panel {
+  background: rgba(31, 26, 22, 0.45);
+  border: 1px solid rgba(196, 164, 116, 0.06);
+  border-radius: 14px;
+}
+
+/* ---- Status indicators ---- */
+.status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.status-dot.ok { background: #8ab493; }
+.status-dot.warn { background: #cfa54a; }
+.status-dot.crit { background: #de8a7a; }
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(196, 164, 116, 0.12); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(196, 164, 116, 0.25); }
+
+/* ---- Progress bar ---- */
+progress {
+  appearance: none; -webkit-appearance: none;
+  height: 4px; border-radius: 2px; overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: rgba(41, 35, 29, 0.5);
+  border-radius: 2px;
+}
+progress::-webkit-progress-value {
+  background: #7db8ac;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+progress.warn::-webkit-progress-value { background: #cfa54a; }
+progress.crit::-webkit-progress-value { background: #de8a7a; }
+progress.primary-progress { height: 6px; border-radius: 3px; }
+progress.primary-progress::-webkit-progress-bar { border-radius: 3px; }
+progress.primary-progress::-webkit-progress-value { border-radius: 3px; }
+
+/* ---- Toast ---- */
+@keyframes slide-in { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes slide-out { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+.toast-enter { animation: slide-in 0.25s ease-out forwards; }
+.toast-exit { animation: slide-out 0.25s ease-in forwards; }
+
+/* ---- Verdict banner ---- */
+@keyframes verdict-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.verdict-banner { animation: verdict-reveal 0.35s ease-out; }
+
+/* ---- Risk ring ---- */
+.risk-ring { transform: rotate(-90deg); transition: stroke-dashoffset 0.6s ease; }
+
+/* ---- Diff ---- */
+.diff-remove { background: rgba(222, 138, 122, 0.1); text-decoration: line-through; text-decoration-color: rgba(222, 138, 122, 0.35); }
+.diff-add { background: rgba(138, 180, 147, 0.08); }
+
+/* ---- Risky terms in message ---- */
+.term-hard-fail { background: rgba(222, 138, 122, 0.18); border-bottom: 2px solid rgba(222, 138, 122, 0.4); border-radius: 1px; }
+.term-warn { background: rgba(207, 165, 74, 0.12); border-bottom: 1px solid rgba(207, 165, 74, 0.3); border-radius: 1px; }
+
+/* ---- Typography utility ---- */
+.text-meta { font-size: 11px; line-height: 1.5; }
+
+/* ---- Focus ---- */
+*:focus-visible { outline: 2px solid rgba(125, 184, 172, 0.5); outline-offset: 2px; border-radius: 4px; }
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
